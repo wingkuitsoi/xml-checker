@@ -12,7 +12,7 @@ Pre-processing pipeline (applied in order):
 Python: 3.12
 Author: Wing Kui, Tsoi
 Coauthor: AI
-Last Updated: 2026-11-23
+Last Updated: 2026-11-30
 """
 
 import re
@@ -89,14 +89,14 @@ def strip_namespaces(element: ET.Element) -> None:
 # ----- Parsing -----
 
 
-def parse_file(filepath: str) -> list[ET.Element]:
+def parse_file(file_path: str) -> list[ET.Element]:
     """Read and parse a file, returning a list of top-level ET.Element objects.
 
     Files with multiple root-level elements are supported by wrapping the
     content in a temporary <_root_> element before parsing,
     then returning its children.
     """
-    with open(filepath, "r", encoding="utf-8") as fh:
+    with open(file_path, "r", encoding="utf-8") as fh:
         content = fh.read()
 
     content = preprocess(content)
@@ -117,16 +117,16 @@ def display_elements(elements: list[ET.Element]) -> None:
         print(ET.tostring(element, encoding="unicode"))
 
 
-def save_elements_to_file(elements: list[ET.Element], filepath: str = "output.txt") -> None:
+def save_elements_to_file(elements: list[ET.Element], file_path: str = "output.txt") -> None:
     """Save formatted XML elements to a file."""
-    with open(filepath, "w", encoding="utf-8") as fh:
+    with open(file_path, "w", encoding="utf-8") as fh:
         for element in elements:
             ET.indent(element, space="  ")
             fh.write(ET.tostring(element, encoding="unicode"))
             fh.write("\n")
 
 
-# ----- Main -----
+# ----- Main: shows an example of how to use the script. -----
 
 
 def main() -> None:
@@ -135,26 +135,28 @@ def main() -> None:
         print("Usage: python xml_parser.py <file.xml|file.txt> [output.txt]")
         sys.exit(1)
 
-    filepath = sys.argv[1]
+    file_path = sys.argv[1]
     output_file = sys.argv[2] if len(sys.argv) > 2 else "output.txt"
 
     try:
-        print(f"Parsing {filepath}...")
-        elements = parse_file(filepath)
+        print(f"Parsing {file_path}...")
+        elements = parse_file(file_path)
     except FileNotFoundError:
-        print(f"Error: file not found — {filepath}")
+        print(f"Error: file not found — {file_path}")
         sys.exit(1)
     except ET.ParseError as exc:
         print(f"Error: could not parse XML — {exc}")
         sys.exit(1)
 
+    # Display the parsed elements.
     print()
     display_elements(elements)
     print(f"Parsed {len(elements)} XML root element(s)")
     print(f"Element(s): {elements}")
 
+    # Save the parsed elements to a file.
     save_elements_to_file(elements, output_file)
-    print(f"Element(s) are saved to {output_file}")
+    print(f"Element(s) saved to {output_file}")
 
 
 if __name__ == "__main__":
