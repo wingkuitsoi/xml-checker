@@ -1,0 +1,12 @@
+<catalog>
+  <product id="p001" status="active" name="Widget Pro " price="29.99" currency="USD">
+    <description lang="en">High-quality widget &amp; accessories.</description>
+    <tag id="t01" value="electronics" />
+    <tag id="t02" value="sale" />
+  </product>
+  <product id="p002" status="discontinued" name="Gadget " price="9.99" currency="USD">
+    <description lang="en">Compact gadget &lt; 100g.</description>
+    <tag id="t01" value="accessories" />
+  </product>
+</catalog>
+

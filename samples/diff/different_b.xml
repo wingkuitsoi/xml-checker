@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    different_b.xml — Version B of a server configuration.
+    Compare with different_a.xml to see a full diff report:
+      • server[web-01]  : host, port, env differ
+      • database[main]  : driver, host, port, pool differ
+      • cache[redis]    : host, ttl differ
+      • feature[auth]   : provider differs
+      • feature[logging]: only in A
+      • feature[metrics]: only in B
+-->
+<server id="web-01" host="192.168.1.20" port="8080" env="staging">
+    <database id="main" driver="mysql" host="db-02" port="3306" pool="5" />
+    <cache id="redis" host="cache-02" port="6379" ttl="1800" />
+    <feature id="auth" enabled="true" provider="saml" />
+    <feature id="metrics" enabled="true" interval="60" />
+</server>

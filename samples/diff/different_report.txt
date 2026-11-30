@@ -1,0 +1,41 @@
+===== XML OBJECT COMPARISON REPORT =====
+
+REPORT SUMMARY
+---------------------------------------------
+  Total tags                          : 6
+  Total tags in object 1              : 5
+  Total tags in object 2              : 5
+  Total common/shared tags            : 4
+  Total tags only in object 1         : 1
+  Total tags only in object 2         : 1
+  Total unique/non-shared tags        : 2
+  Total attribute differences         : 10
+
+TAG DIFFERENCES
+---------------------------------------------
+  Tags present in object 1 but NOT in object 2:
+    • server[web-01]/feature[logging]
+  Tags present in object 2 but NOT in object 1:
+    • server[web-01]/feature[metrics]
+
+ATTRIBUTE DIFFERENCES
+---------------------------------------------
+  server[web-01]
+      env:  obj1='production'  obj2='staging'
+      host:  obj1='192.168.1.10'  obj2='192.168.1.20'
+      port:  obj1='80'  obj2='8080'
+
+  server[web-01]/cache[redis]
+      host:  obj1='cache-01'  obj2='cache-02'
+      ttl:  obj1='3600'  obj2='1800'
+
+  server[web-01]/database[main]
+      driver:  obj1='postgresql'  obj2='mysql'
+      host:  obj1='db-01'  obj2='db-02'
+      pool:  obj1='10'  obj2='5'
+      port:  obj1='5432'  obj2='3306'
+
+  server[web-01]/feature[auth]
+      provider:  obj1='oauth2'  obj2='saml'
+
+===== END OF REPORT =====

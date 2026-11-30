@@ -1,0 +1,1 @@
+Both objects are empty, so there is nothing to compare.

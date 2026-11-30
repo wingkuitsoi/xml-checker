@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    complex.xml — Demonstrates all pre-processing features of xml_parser.py:
+      1. Comments (this block) are stripped.
+      2. DOCTYPE declaration below is stripped.
+      3. Processing instructions (<?stylesheet ...?>) are stripped.
+      4. XML declaration (<?xml ...?>) above is stripped before wrapping.
+      5. Custom entity references (&copy;, &trade;) are removed; built-ins are kept.
+-->
+<!DOCTYPE catalog [
+    <!ENTITY copy  "©">
+    <!ENTITY trade "™">
+]>
+<?xml-stylesheet type="text/xsl" href="catalog.xsl"?>
+<ns:catalog xmlns:ns="http://example.com/catalog" xmlns:meta="http://example.com/meta">
+    <!-- Product listing — ns prefix will be stripped. -->
+    <ns:product ns:id="p001" meta:status="active" name="Widget Pro &trade;" price="29.99" currency="USD">
+        <ns:description lang="en">High-quality widget &amp; accessories.</ns:description>
+        <ns:tag ns:id="t01" value="electronics" />
+        <ns:tag ns:id="t02" value="sale" />
+    </ns:product>
+    <ns:product ns:id="p002" meta:status="discontinued" name="Gadget &copy;" price="9.99" currency="USD">
+        <ns:description lang="en">Compact gadget &lt; 100g.</ns:description>
+        <ns:tag ns:id="t01" value="accessories" />
+    </ns:product>
+</ns:catalog>

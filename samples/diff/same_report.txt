@@ -1,0 +1,22 @@
+===== XML OBJECT COMPARISON REPORT =====
+
+REPORT SUMMARY
+---------------------------------------------
+  Total tags                          : 5
+  Total tags in object 1              : 5
+  Total tags in object 2              : 5
+  Total common/shared tags            : 5
+  Total tags only in object 1         : 0
+  Total tags only in object 2         : 0
+  Total unique/non-shared tags        : 0
+  Total attribute differences         : 0
+
+TAG DIFFERENCES
+---------------------------------------------
+  Both objects have exactly the same tags.
+
+ATTRIBUTE DIFFERENCES
+---------------------------------------------
+  Both elements are exactly the same.
+
+===== END OF REPORT =====

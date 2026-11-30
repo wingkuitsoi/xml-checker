@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- same_b.xml — Identical to same_a.xml. Used to demonstrate the no-difference case. -->
+<server id="web-01" host="192.168.1.10" port="80" env="production">
+    <database id="main" driver="postgresql" host="db-01" port="5432" pool="10" />
+    <cache id="redis" host="cache-01" port="6379" ttl="3600" />
+    <feature id="auth" enabled="true" provider="oauth2" />
+    <feature id="logging" enabled="true" level="info" />
+</server>

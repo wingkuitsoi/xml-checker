@@ -1,0 +1,13 @@
+<library id="central" city="Hong Kong">
+  <book id="b001" title="Clean Code" author="Robert C. Martin" year="2008" genre="programming" />
+  <book id="b002" title="The Pragmatic Programmer" author="Andrew Hunt" year="1999" genre="programming" />
+  <book id="b003" title="Design Patterns" author="Gang of Four" year="1994" genre="programming">
+    <chapter id="ch01" title="Introduction" pages="10" />
+    <chapter id="ch02" title="Creational Patterns" pages="45" />
+    <chapter id="ch03" title="Structural Patterns" pages="52" />
+    <chapter id="ch04" title="Behavioural Patterns" pages="60" />
+  </book>
+  <member id="m001" name="Alice Chan" tier="gold" loans="3" />
+  <member id="m002" name="Bob Lee" tier="silver" loans="1" />
+</library>
+
