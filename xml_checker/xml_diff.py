@@ -13,14 +13,12 @@ Usage:
 Python: 3.12
 Author: Wing Kui, Tsoi
 Coauthor: AI
-Last Updated: 2026-11-30
+Last Updated: 2026-12-05
 """
 
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-
-from xml_parser import *
 
 
 # ----- Tree diff -----
@@ -203,6 +201,8 @@ def main() -> None:
         --tag-key=<attr>  Attribute used to disambiguate sibling elements in the path map (default: "id").
                           Example: --tag-key=name
     """
+    from xml_parser import parse_file, display_elements
+
     # Extract --tag-key=<value> flag from argv before positional parsing.
     tag_key = "id"
     filtered_argv = []
