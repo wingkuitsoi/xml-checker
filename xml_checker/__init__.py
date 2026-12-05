@@ -8,6 +8,7 @@ Modules:
 
 from .xml_parser import (
     parse_file,
+    display_element,
     display_elements,
     save_elements_to_file,
     preprocess,
@@ -29,6 +30,7 @@ from .xml_diff import (
 __all__ = [
     # xml_parser
     "parse_file",
+    "display_element",
     "display_elements",
     "save_elements_to_file",
     "preprocess",

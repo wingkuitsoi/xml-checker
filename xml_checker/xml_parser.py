@@ -12,7 +12,7 @@ Pre-processing pipeline (applied in order):
 Python: 3.12
 Author: Wing Kui, Tsoi
 Coauthor: AI
-Last Updated: 2026-11-30
+Last Updated: 2026-12-05
 """
 
 import re
@@ -110,11 +110,16 @@ def parse_file(file_path: str) -> list[ET.Element]:
 # ----- Output -----
 
 
+def display_element(element: ET.Element) -> None:
+    """Print a single XML element to stdout with 2-space indentation."""
+    ET.indent(element, space="  ")
+    print(ET.tostring(element, encoding="unicode"))
+
+
 def display_elements(elements: list[ET.Element]) -> None:
     """Print each XML element to stdout with 2-space indentation."""
     for element in elements:
-        ET.indent(element, space="  ")
-        print(ET.tostring(element, encoding="unicode"))
+        display_element(element)
 
 
 def save_elements_to_file(elements: list[ET.Element], file_path: str = "output.txt") -> None:

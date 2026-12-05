@@ -56,10 +56,11 @@ xml-parser <file.xml|file.txt> [output.txt]
 ### Python API
 
 ```python
-from xml_checker import parse_file, display_elements, save_elements_to_file
+from xml_checker import parse_file, display_element, display_elements, save_elements_to_file
 
 elements = parse_file("input.xml")           # list[ET.Element]
-display_elements(elements)                   # print to stdout
+display_element(elements[0])                 # print a single element to stdout
+display_elements(elements)                   # print all elements to stdout
 save_elements_to_file(elements, "out.txt")   # write to file
 ```
 
