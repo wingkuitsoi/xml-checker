@@ -137,3 +137,9 @@ python xml_checker/xml_diff.py samples/diff/empty_a.xml     samples/diff/empty_b
 python xml_checker/xml_diff.py samples/diff/same_a.xml      samples/diff/same_b.xml      samples/diff/same_report.txt
 python xml_checker/xml_diff.py samples/diff/different_a.xml samples/diff/different_b.xml samples/diff/different_report.txt
 ```
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
